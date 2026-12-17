@@ -1,0 +1,157 @@
+{
+  "device": "cpu",
+  "image_count": 5,
+  "mean_elapsed_seconds": 9.022,
+  "records": [
+    {
+      "image": "fashion_1.jpg",
+      "output": "fashion_1_result.jpg",
+      "elapsed_seconds": 9.927,
+      "detection_count": 2,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.9969761371612549,
+          "box": [
+            60,
+            6,
+            125,
+            255
+          ]
+        },
+        {
+          "label": "person",
+          "score": 0.6794833540916443,
+          "box": [
+            57,
+            105,
+            148,
+            250
+          ]
+        }
+      ],
+      "person_mask_ratio": 0.2292,
+      "segmentation_classes": [
+        15
+      ]
+    },
+    {
+      "image": "fashion_2.jpg",
+      "output": "fashion_2_result.jpg",
+      "elapsed_seconds": 8.502,
+      "detection_count": 2,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.9889513850212097,
+          "box": [
+            79,
+            42,
+            157,
+            247
+          ]
+        },
+        {
+          "label": "handbag",
+          "score": 0.6102107763290405,
+          "box": [
+            75,
+            154,
+            99,
+            219
+          ]
+        }
+      ],
+      "person_mask_ratio": 0.1707,
+      "segmentation_classes": [
+        15
+      ]
+    },
+    {
+      "image": "fashion_3.jpg",
+      "output": "fashion_3_result.jpg",
+      "elapsed_seconds": 9.202,
+      "detection_count": 1,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.9939548373222351,
+          "box": [
+            54,
+            12,
+            138,
+            260
+          ]
+        }
+      ],
+      "person_mask_ratio": 0.2566,
+      "segmentation_classes": [
+        15
+      ]
+    },
+    {
+      "image": "fashion_4.jpg",
+      "output": "fashion_4_result.jpg",
+      "elapsed_seconds": 9.353,
+      "detection_count": 2,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.9893966317176819,
+          "box": [
+            70,
+            1,
+            141,
+            241
+          ]
+        },
+        {
+          "label": "person",
+          "score": 0.823859691619873,
+          "box": [
+            89,
+            3,
+            142,
+            166
+          ]
+        }
+      ],
+      "person_mask_ratio": 0.212,
+      "segmentation_classes": [
+        15
+      ]
+    },
+    {
+      "image": "fashion_5.jpg",
+      "output": "fashion_5_result.jpg",
+      "elapsed_seconds": 8.127,
+      "detection_count": 2,
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.9963576197624207,
+          "box": [
+            86,
+            65,
+            372,
+            400
+          ]
+        },
+        {
+          "label": "handbag",
+          "score": 0.9641939401626587,
+          "box": [
+            223,
+            197,
+            379,
+            356
+          ]
+        }
+      ],
+      "person_mask_ratio": 0.2256,
+      "segmentation_classes": [
+        15
+      ]
+    }
+  ]
+}
