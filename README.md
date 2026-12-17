@@ -68,16 +68,14 @@ python detect_and_parse.py --input examples --output results --confidence 0.5
 
 <https://github.com/1xixixixixi/fashion-detection-parsing-demo>
 
-本地 Git 仓库已初始化并完成首次提交。若在本机继续推送，执行：
+克隆仓库：
 
 ```bash
+git clone https://github.com/1xixixixixi/fashion-detection-parsing-demo.git
 cd fashion-detection-parsing-demo
-git remote add origin https://github.com/1xixixixixi/fashion-detection-parsing-demo.git
-git branch -M main
-git push -u origin main
 ```
 
-若提示登录，使用 GitHub 账号完成浏览器授权即可。推送成功后，将仓库链接填入课程论文和答辩 PPT。
+仓库已包含测试图片、运行结果和统计文件，可直接查看 `results/` 中的输出。
 
 ## 目录结构
 
