@@ -1,0 +1,34 @@
+{
+  "version": "5.2.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "person",
+      "points": [
+        [
+          72,
+          2
+        ],
+        [
+          142,
+          2
+        ],
+        [
+          142,
+          236
+        ],
+        [
+          72,
+          236
+        ]
+      ],
+      "group_id": null,
+      "shape_type": "rectangle",
+      "flags": {}
+    }
+  ],
+  "imagePath": "fashion_4.jpg",
+  "imageData": null,
+  "imageHeight": 260,
+  "imageWidth": 162
+}

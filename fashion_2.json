@@ -1,0 +1,58 @@
+{
+  "version": "5.2.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "person",
+      "points": [
+        [
+          76,
+          45
+        ],
+        [
+          152,
+          45
+        ],
+        [
+          152,
+          256
+        ],
+        [
+          76,
+          256
+        ]
+      ],
+      "group_id": null,
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "handbag",
+      "points": [
+        [
+          68,
+          172
+        ],
+        [
+          100,
+          172
+        ],
+        [
+          100,
+          228
+        ],
+        [
+          68,
+          228
+        ]
+      ],
+      "group_id": null,
+      "shape_type": "rectangle",
+      "flags": {}
+    }
+  ],
+  "imagePath": "fashion_2.jpg",
+  "imageData": null,
+  "imageHeight": 260,
+  "imageWidth": 162
+}
