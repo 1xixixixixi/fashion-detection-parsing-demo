@@ -77,12 +77,62 @@ cd fashion-detection-parsing-demo
 
 仓库已包含测试图片、运行结果和统计文件，可直接查看 `results/` 中的输出。
 
+
+## 人工标注与定量评估
+
+为说明系统的实际精度，小组对 5 张测试图片做了人工标注，并在同一批图片上计算了检测与分割指标。
+
+### 标注内容
+
+- **边界框**：人工在 3 倍放大的坐标网格图上逐图框选，类别为 `person` 与 `handbag`，坐标写在 `tools/make_annotations.py` 的 `GT_BOXES` 中，并导出为 COCO 格式 `annotations/instances.json` 与 labelme 格式 `annotations/labelme/*.json`。
+- **人物掩码**：以人工框为初始矩形运行 GrabCut 得到初稿，再逐张检查，对漏标的帽子、头发、小腿、手部补绘多边形，对手提包等非人物区域手工排除，结果保存为 `annotations/masks/*_person.png`。
+
+### 评价口径
+
+- 检测只评估 `person` 类别：预测框按置信度从高到低与人工框贪心匹配，IoU ≥ 0.5 记为命中（TP），未匹配的预测框为误检（FP），未匹配的人工框为漏检（FN）。
+- 分割用人工掩码与预测掩码的像素 IoU 衡量，同时给出像素级精确率与召回率。
+- 测试图片仅 5 张、人工人物框共 5 个，样本量不足以计算 AP/mAP，因此只报告 Precision、Recall、F1 与掩码 IoU。
+
+### 评估结果
+
+| 指标 | 结果 |
+|---|---|
+| person 精确率 | 71.4%（5 TP / 7 个预测框） |
+| person 召回率 | 100%（5/5，无漏检） |
+| F1 | 0.833 |
+| 人物掩码平均 IoU | 0.739（单图 0.569–0.816） |
+| 误检来源 | 同一人物上的重复框 2 个（fashion_1、fashion_4） |
+
+逐图结果见 `results/eval_metrics.json`，完整数据如下：
+
+| 图片 | 人工人物框 | 预测人物框 | TP | FP | 掩码 IoU |
+|---|---:|---:|---:|---:|---:|
+| fashion_1 | 1 | 2 | 1 | 1 | 0.816 |
+| fashion_2 | 1 | 1 | 1 | 0 | 0.569 |
+| fashion_3 | 1 | 1 | 1 | 0 | 0.799 |
+| fashion_4 | 1 | 2 | 1 | 1 | 0.743 |
+| fashion_5 | 1 | 1 | 1 | 0 | 0.771 |
+
+### 复现评估
+
+```bash
+python tools/make_annotations.py   # 生成人工框与初版人物掩码
+python tools/refine_masks.py       # 掩码二次精修（补绘与排除）
+python tools/predict_masks.py      # 保存 DeepLabV3 预测掩码
+python tools/evaluate.py           # 计算 P/R/F1 与掩码 IoU，输出 results/eval_metrics.json
+```
+
+说明：样本只有 5 张，上述数值用于验证评估流程可运行、结果可复核，不代表数据集级精度。
+
 ## 目录结构
 
 ```text
-examples/       测试图片
-results/        输出结果和统计文件
-assets/         论文用流程图与结果拼图
+examples/                 测试图片
+results/                  输出结果、summary.json 与 eval_metrics.json
+results/pred_masks/       DeepLabV3 预测人物掩码
+assets/                   论文用流程图与结果拼图
+annotations/              人工标注（instances.json、labelme/、masks/、preview/）
+tools/                    标注生成与指标评估脚本
 detect_and_parse.py
 requirements.txt
 README.md
