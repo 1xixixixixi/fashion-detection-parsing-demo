@@ -1,0 +1,124 @@
+{
+  "eval_protocol": {
+    "images": 5,
+    "iou_threshold": 0.5,
+    "detection_classes": "person（handbag 仅作辅助观察，不计入 P/R 分母）",
+    "mask_metric": "GT 人物掩码与预测人物掩码的像素 IoU",
+    "note": "样本量 5 张，仅用于验证流程与演示，不代表数据集级精度（mAP）"
+  },
+  "detection": {
+    "tp": 5,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.7143,
+    "recall": 1.0,
+    "f1": 0.8333
+  },
+  "segmentation": {
+    "mean_iou": 0.7394,
+    "min_iou": 0.5689,
+    "max_iou": 0.8164
+  },
+  "per_image": [
+    {
+      "image": "fashion_1.jpg",
+      "gt_person": 1,
+      "pred_person": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "detection_ap_detail": [
+        {
+          "score": 0.997,
+          "best_iou": 0.658,
+          "match": true
+        },
+        {
+          "score": 0.679,
+          "best_iou": 0.0,
+          "match": false
+        }
+      ],
+      "mask_iou": 0.8164,
+      "mask_pixel_precision": 0.893,
+      "mask_pixel_recall": 0.9049
+    },
+    {
+      "image": "fashion_2.jpg",
+      "gt_person": 1,
+      "pred_person": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "detection_ap_detail": [
+        {
+          "score": 0.989,
+          "best_iou": 0.853,
+          "match": true
+        }
+      ],
+      "mask_iou": 0.5689,
+      "mask_pixel_precision": 0.8745,
+      "mask_pixel_recall": 0.6195
+    },
+    {
+      "image": "fashion_3.jpg",
+      "gt_person": 1,
+      "pred_person": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "detection_ap_detail": [
+        {
+          "score": 0.994,
+          "best_iou": 0.794,
+          "match": true
+        }
+      ],
+      "mask_iou": 0.7985,
+      "mask_pixel_precision": 0.8933,
+      "mask_pixel_recall": 0.8827
+    },
+    {
+      "image": "fashion_4.jpg",
+      "gt_person": 1,
+      "pred_person": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "detection_ap_detail": [
+        {
+          "score": 0.989,
+          "best_iou": 0.935,
+          "match": true
+        },
+        {
+          "score": 0.824,
+          "best_iou": 0.0,
+          "match": false
+        }
+      ],
+      "mask_iou": 0.7427,
+      "mask_pixel_precision": 0.8472,
+      "mask_pixel_recall": 0.8575
+    },
+    {
+      "image": "fashion_5.jpg",
+      "gt_person": 1,
+      "pred_person": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "detection_ap_detail": [
+        {
+          "score": 0.996,
+          "best_iou": 0.798,
+          "match": true
+        }
+      ],
+      "mask_iou": 0.7706,
+      "mask_pixel_precision": 0.7815,
+      "mask_pixel_recall": 0.9824
+    }
+  ]
+}
